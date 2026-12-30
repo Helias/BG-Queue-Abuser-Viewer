@@ -28,7 +28,7 @@ export class AppComponent implements OnInit {
   dataSource = new MatTableDataSource<Row>([]);
 
   @ViewChild(MatTable) table!: MatTable<Row>;
-  @ViewChild(MatSort) sort!: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
   constructor(
     private readonly appService: AppService,
@@ -37,6 +37,9 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.dataSource.sort = this.sort;
+    // the formatted date can't be compared, but position 1 is always the newest entry
+    this.dataSource.sortingDataAccessor = (row, column) =>
+      column === 'datetime' ? -row.position : row[column as keyof Row];
 
     this.filterService.values$
       .pipe(
