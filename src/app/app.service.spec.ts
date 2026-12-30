@@ -51,7 +51,7 @@ describe('AppService', () => {
     });
 
     const req = httpTestingController.expectOne(
-      `api/characters/battleground_deserters/${defaultFilters.entriesPerPage}?from=${
+      `/api/characters/battleground_deserters/${defaultFilters.entriesPerPage}?from=${
         defaultFilters.currentPage - 1
       }`
     );
@@ -80,7 +80,7 @@ describe('AppService', () => {
     });
 
     const req = httpTestingController.expectOne(
-      `api/characters/battleground_deserters/${filter.entriesPerPage}?from=${
+      `/api/characters/battleground_deserters/${filter.entriesPerPage}?from=${
         filter.currentPage - 1
       }${filter.nameFilter ? '&name=' + filter.nameFilter : ''}`
     );
