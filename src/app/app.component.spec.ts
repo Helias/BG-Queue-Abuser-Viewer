@@ -86,6 +86,31 @@ describe('AppComponent', () => {
     expect(tableRows.length).toBe(2); // Header and first row
   }));
 
+  it('should sort the rows by the clicked column', () => {
+    const row = { type: 1, name: 'test', level: 1, race: 1, class: 1, gender: 1 };
+    appServiceMock.getData.and.returnValue(
+      of([
+        { ...row, position: 1, guid: 1, account: 30, datetime: '2/1/24' },
+        { ...row, position: 2, guid: 2, account: 200, datetime: '12/1/23' },
+        { ...row, position: 3, guid: 3, account: 4, datetime: '3/1/23' }
+      ])
+    );
+    fixture.detectChanges();
+
+    const clickAndGet = (column: string): string[] => {
+      debugElement.query(By.css(`th.mat-column-${column}`)).nativeElement.click();
+      fixture.detectChanges();
+
+      return debugElement
+        .queryAll(By.css(`td.mat-column-${column}`))
+        .map(cell => cell.nativeElement.textContent.trim());
+    };
+
+    expect(clickAndGet('account')).toEqual(['4', '30', '200']);
+    expect(clickAndGet('account')).toEqual(['200', '30', '4']);
+    expect(clickAndGet('datetime')).toEqual(['3/1/23', '12/1/23', '2/1/24']);
+  });
+
   it('should handle error', fakeAsync(() => {
     const error = new Error('Generic Error');
 

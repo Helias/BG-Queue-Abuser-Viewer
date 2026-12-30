@@ -13,7 +13,7 @@ export class AppService {
   getData(filters: Filters): Observable<Row[]> {
     return this.http
       .get<APIResults[]>(
-        `api/characters/battleground_deserters/${filters.entriesPerPage}?from=${
+        `/api/characters/battleground_deserters/${filters.entriesPerPage}?from=${
           (filters.currentPage - 1) * filters.entriesPerPage
         }${filters.nameFilter ? '&name=' + filters.nameFilter : ''}`
       )

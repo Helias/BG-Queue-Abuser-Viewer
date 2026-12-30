@@ -14,6 +14,8 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+The app calls the [AzerothCore API](https://github.com/azerothcore/acore-api) under `/api/` on its own host. To serve the app from a subfolder, build it with that path, for example `yarn build --base-href /apps/BG-Queue-Abuser-Viewer/`.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
